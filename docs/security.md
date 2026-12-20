@@ -63,11 +63,11 @@ Layered, because each one alone can fail or be bypassed:
   - A `PreToolUse` hook on `Bash` that runs `.claude/hooks/block-no-verify.sh`, which reads the tool input JSON from stdin and exits with code 2 (block) when the command is a `git commit` containing `--no-verify` or `-n`.
 
 ### Verification checklist (end of Step 0)
-- [ ] Stage a file containing a fake key that matches a known format → commit is **blocked**; delete it.
-- [ ] `gitleaks git` (full history) → no findings.
-- [ ] Ask Claude to read `backend/.env` → **denied**.
-- [ ] Ask Claude to run `git commit --no-verify` → **blocked** by the hook.
-- [ ] After the first push: GitHub shows secret scanning + push protection **enabled**; the CI job is green.
+- [x] Stage a file containing a fake key that matches a known format → commit is **blocked**; delete it.
+- [x] `gitleaks git` (full history) → no findings.
+- [x] Ask Claude to read `backend/.env` → **denied**.
+- [x] Ask Claude to run `git commit --no-verify` → **blocked** by the hook.
+- [x] After the first push: GitHub shows secret scanning + push protection **enabled**; the CI job is green.
 
 ## 5. If a secret leaks
 

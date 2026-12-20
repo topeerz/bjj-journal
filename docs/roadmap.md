@@ -10,13 +10,13 @@ Milestones from my learning plan: TS basics Nov–Dec · first endpoint by mid-D
 
 See [security.md §4](security.md#4-guardrails-against-committing-secrets-d27).
 
-- [ ] Evening 1: `brew install lefthook gitleaks`; `git init`; write `.gitignore` + `backend/.env.example`
-- [ ] Evening 1: write `lefthook.yml` (pre-commit gitleaks on staged changes); `lefthook install`
-- [ ] Evening 2: write `.claude/settings.json` (deny real `.env` files) + `.claude/hooks/block-no-verify.sh`
-- [ ] Evening 2: write `.github/workflows/gitleaks.yml`
-- [ ] Weekend: run the verification checklist in security.md (fake key blocked, Claude denied `.env`, `--no-verify` blocked)
-- [ ] Weekend: commit `chore: secret guardrails`; commit `docs: spec, architecture, security, roadmap, decisions, CLAUDE.md`
-- [ ] Weekend: create the public GitHub repo, enable secret scanning + push protection, push, check that CI is green
+- [x] Evening 1: `brew install lefthook gitleaks`; `git init`; write `.gitignore` + `backend/.env.example`
+- [x] Evening 1: write `lefthook.yml` (pre-commit gitleaks on staged changes); `lefthook install`
+- [x] Evening 2: write `.claude/settings.json` (deny real `.env` files) + `.claude/hooks/block-no-verify.sh`
+- [x] Evening 2: write `.github/workflows/gitleaks.yml`
+- [x] Weekend: run the verification checklist in security.md (fake key blocked, Claude denied `.env`, `--no-verify` blocked)
+- [x] Weekend: commit `chore: secret guardrails`; commit `docs: spec, architecture, security, roadmap, decisions, CLAUDE.md`
+- [x] Weekend: create the public GitHub repo, enable secret scanning + push protection, push, check that CI is green
 
 ---
 
