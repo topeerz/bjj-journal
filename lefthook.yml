@@ -1,0 +1,5 @@
+pre-commit:
+  commands:
+    gitleaks-staged:
+      run: gitleaks git --staged --redact --no-banner
+

@@ -1,0 +1,10 @@
+.env*
+!.env.example
+xcuserdata/
+DerivedData/
+.DS_Store
+backend/dist
+backend/node_modules
+Secrets.xcconfig
+*.swp
+*.swo
