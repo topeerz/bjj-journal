@@ -24,7 +24,7 @@ See [security.md §4](security.md#4-guardrails-against-committing-secrets-d27).
 
 The TypeScript learning itself (Handbook chapters, Exercism, notes in `notes/swift-vs-ts.md`) is scheduled week by week in the **Career Plan** doc, which is the single source for learning tasks. This section lists only the project work that builds on it. Fit each task into whichever week its prerequisite chapter lands in.
 
-- [ ] `backend/` set up: `package.json`, `tsconfig.json` (`strict` + `noUncheckedIndexedAccess`), a "hello" script run with `tsx` *(after Node basics)*
+- [x] `backend/` set up: `package.json`, `tsconfig.json` (`strict` + `noUncheckedIndexedAccess`), a "hello" script run with `tsx` *(after Node basics)*
 - [ ] `src/vocabulary.ts`: const arrays with parents → derived union types → Zod enums; a small script that prints the vocabulary *(after literal types / `as const`)*
 - [ ] Extraction output schema in Zod, built from the vocabulary enums (domain-dependent position/category) *(after narrowing + Zod basics)*
 - [ ] `src/config.ts`: Zod-validated env, fail fast at startup
