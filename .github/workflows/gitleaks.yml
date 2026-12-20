@@ -1,6 +1,10 @@
 # Layer 4 of the secret guardrails (docs/security.md §4, D27).
 # Scans the full git history on every push and pull request.
 # A failure here means a secret is already on GitHub: rotate it first (docs/security.md §5).
+#
+# Runs the gitleaks CLI directly (same version and command as locally) instead of
+# gitleaks/gitleaks-action, which scans only the pushed commit range and fails on a
+# repo's first commit.
 name: gitleaks
 
 on:
@@ -9,6 +13,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
 
 jobs:
   scan:
@@ -19,7 +26,15 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Scan for secrets
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install gitleaks
+        working-directory: ${{ runner.temp }}
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
+
+      - name: Scan full history for secrets
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner -v
